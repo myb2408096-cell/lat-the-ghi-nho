@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memory Match – Khám phá thế giới lập trình</title>
+<style>
+:root{--ink:#39354f;--muted:#77728e;--pink:#f7c9d8;--lav:#dcd3fa;--mint:#cceee3;--yellow:#ffe9ad;--paper:#fffdfb;--line:#eee8f3;--shadow:0 12px 30px rgba(85,67,111,.10)}
+*{box-sizing:border-box} body{margin:0;font-family:ui-rounded,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:radial-gradient(circle at 10% 10%,#fff0f5,transparent 30%),radial-gradient(circle at 90% 15%,#eeeaff,transparent 28%),linear-gradient(135deg,#fffaf3,#f7f5ff);min-height:100vh}
+.wrap{max-width:1100px;margin:auto;padding:28px 20px 50px}
+header{text-align:center;margin-bottom:22px}.eyebrow{display:inline-block;padding:7px 13px;border-radius:99px;background:#fff;border:1px solid var(--line);color:#8b6e9f;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;margin:15px 0 8px;letter-spacing:-.04em}h1 span{color:#b47b9d}.sub{color:var(--muted);margin:0 auto;max-width:650px;line-height:1.6}
+.panel{background:rgba(255,255,255,.82);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow)}
+.toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:15px 18px;margin:24px 0 16px;flex-wrap:wrap}
+.stats{display:flex;gap:10px;flex-wrap:wrap}.stat{min-width:94px;padding:9px 13px;background:#faf7ff;border-radius:15px;text-align:center}.stat small{display:block;color:var(--muted);font-size:.72rem}.stat strong{font-size:1.15rem}
+.actions{display:flex;gap:8px;flex-wrap:wrap}button{font:inherit;border:0;cursor:pointer;transition:.18s}button:focus-visible{outline:3px solid #9b83c9;outline-offset:3px}
+.btn{padding:11px 16px;border-radius:13px;font-weight:750}.primary{background:#8f79bc;color:white;box-shadow:0 5px 12px #8f79bc35}.primary:hover{transform:translateY(-2px);background:#7e68aa}.secondary{background:#f5effb;color:#695982}.secondary:hover{background:#eee5f8}
+.filters{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 18px}.filter{padding:8px 13px;border:1px solid var(--line);background:#fff;border-radius:99px;color:#77708d;font-weight:700;font-size:.86rem}.filter.active{background:#51496d;color:#fff;border-color:#51496d}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.card{height:158px;perspective:900px;background:transparent;padding:0;border-radius:19px}
+.inner{height:100%;width:100%;position:relative;transform-style:preserve-3d;transition:transform .48s cubic-bezier(.2,.7,.2,1)}
+.card.flipped .inner,.card.matched .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:19px;border:1px solid #eee5f2;box-shadow:0 7px 18px rgba(77,61,99,.08);display:flex;align-items:center;justify-content:center;text-align:center;padding:15px}
+.front{background:linear-gradient(145deg,#fff,#f8f2ff);flex-direction:column;gap:7px;color:#a18dbb}.front .mark{font-size:2rem}.front small{font-size:.75rem;letter-spacing:.08em;font-weight:800}
+.back{transform:rotateY(180deg);background:white;flex-direction:column;gap:7px}.back .emoji{font-size:1.75rem}.back .term{font-size:1rem;font-weight:850;line-height:1.25}.back .desc{font-size:.78rem;color:var(--muted);line-height:1.35;max-width:220px}
+.card[data-tone="pink"] .back{background:#fff4f7}.card[data-tone="lav"] .back{background:#f6f3ff}.card[data-tone="mint"] .back{background:#f0fbf7}.card[data-tone="yellow"] .back{background:#fffaf0}
+.card.matched{opacity:.76}.card.matched .back{border:2px solid #9ed8c5}
+.help{padding:15px 18px;margin-top:17px;display:flex;gap:12px;align-items:flex-start;color:var(--muted);font-size:.9rem;line-height:1.5}.help b{color:var(--ink)}
+.overlay{position:fixed;inset:0;background:#2d2845a8;display:none;align-items:center;justify-content:center;padding:20px;z-index:5}.overlay.show{display:flex}.modal{max-width:440px;width:100%;padding:30px;text-align:center}.modal .big{font-size:3rem}.modal h2{margin:8px 0}.modal p{color:var(--muted);line-height:1.55}.modal .btn{margin-top:10px}
+footer{text-align:center;color:#9891a7;font-size:.78rem;margin-top:22px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.card{height:145px}.back .desc{font-size:.72rem}}
+@media(max-width:480px){.wrap{padding:20px 12px 35px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card{height:140px}.toolbar{padding:12px}.stat{min-width:75px}.actions{width:100%}.actions button{flex:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">Mini game · Ôn tập kiến thức số</div>
+  <h1>MEMORY <span>MATCH</span> ✨</h1>
+  <p class="sub">Lật thẻ và tìm đúng các cặp khái niệm – mô tả về Scratch, OctoStudio, Snap! và WebQuest.</p>
+</header>
+<section class="toolbar panel">
+  <div class="stats">
+    <div class="stat"><small>Lượt lật</small><strong id="moves">0</strong></div>
+    <div class="stat"><small>Cặp đã tìm</small><strong id="pairs">0/12</strong></div>
+    <div class="stat"><small>Thời gian</small><strong id="time">00:00</strong></div>
+  </div>
+  <div class="actions">
+    <button class="btn secondary" id="hint">💡 Gợi ý</button>
+    <button class="btn primary" id="restart">↻ Chơi lại</button>
+  </div>
+</section>
+<nav class="filters" aria-label="Lọc chủ đề">
+  <button class="filter active" data-filter="all">Tất cả chủ đề</button>
+  <button class="filter" data-filter="Scratch">Scratch</button>
+  <button class="filter" data-filter="OctoStudio">OctoStudio</button>
+  <button class="filter" data-filter="Snap!">Snap!</button>
+  <button class="filter" data-filter="WebQuest">WebQuest</button>
+</nav>
+<main class="grid" id="board" aria-label="Bàn chơi thẻ ghi nhớ"></main>
+<div class="help panel"><span>🌷</span><div><b>Cách chơi:</b> Chọn hai thẻ để lật. Nếu một thẻ là khái niệm và thẻ còn lại là mô tả đúng, cặp thẻ sẽ được giữ mở. Tìm đủ 12 cặp để hoàn thành trò chơi. Có thể lọc theo từng chủ đề để ôn tập.</div></div>
+<footer>Được thiết kế để luyện tập kiến thức về công cụ lập trình trực quan và học tập qua WebQuest.</footer>
+</div>
+<div class="overlay" id="overlay">
+  <div class="modal panel">
+    <div class="big">🎉</div><h2>Hoàn thành xuất sắc!</h2>
+    <p id="result"></p>
+    <button class="btn primary" id="playAgain">Chơi lại lần nữa</button>
+  </div>
+</div>
+<script>
+const pairs=[
+ {id:1,topic:"Scratch",tone:"pink",emoji:"🐱",term:"Scratch",desc:"Ngôn ngữ lập trình trực quan dùng các khối lệnh kéo-thả để tạo trò chơi, hoạt hình và câu chuyện."},
+ {id:2,topic:"Scratch",tone:"pink",emoji:"🧩",term:"Khối lệnh",desc:"Các mảnh lệnh ghép nối với nhau để điều khiển nhân vật và hành vi trong dự án Scratch."},
+ {id:3,topic:"Scratch",tone:"pink",emoji:"🎭",term:"Nhân vật (Sprite)",desc:"Đối tượng trên sân khấu có thể được lập trình để di chuyển, nói chuyện và tương tác."},
+ {id:4,topic:"OctoStudio",tone:"lav",emoji:"📱",term:"OctoStudio",desc:"Ứng dụng sáng tạo lập trình trên thiết bị di động, phát triển bởi nhóm Lifelong Kindergarten của MIT Media Lab."},
+ {id:5,topic:"OctoStudio",tone:"lav",emoji:"📸",term:"Tương tác với thiết bị",desc:"Có thể dùng cảm biến và tính năng của điện thoại như nghiêng, chạm, âm thanh hoặc camera trong dự án."},
+ {id:6,topic:"OctoStudio",tone:"lav",emoji:"🎬",term:"Dự án sáng tạo",desc:"Kết hợp hình ảnh, âm thanh và tương tác để tạo câu chuyện, trò chơi hoặc trải nghiệm số."},
+ {id:7,topic:"Snap!",tone:"mint",emoji:"🟢",term:"Snap!",desc:"Môi trường lập trình bằng khối lệnh, mở rộng ý tưởng lập trình trực quan với các cấu trúc và khái niệm mạnh hơn."},
+ {id:8,topic:"Snap!",tone:"mint",emoji:"🧱",term:"Khối lệnh tự tạo",desc:"Người học có thể định nghĩa khối mới để đóng gói và tái sử dụng một nhóm lệnh."},
+ {id:9,topic:"Snap!",tone:"mint",emoji:"🧠",term:"Tư duy lập trình",desc:"Phân tích vấn đề, chia nhỏ nhiệm vụ, xây dựng thuật toán và kiểm thử chương trình."},
+ {id:10,topic:"WebQuest",tone:"yellow",emoji:"🌐",term:"WebQuest",desc:"Mô hình học tập định hướng tìm hiểu, trong đó người học giải quyết nhiệm vụ với nguồn tài nguyên chủ yếu từ web."},
+ {id:11,topic:"WebQuest",tone:"yellow",emoji:"🔎",term:"Tài nguyên",desc:"Các trang web, tài liệu, video và nguồn thông tin được chọn để hỗ trợ người học hoàn thành nhiệm vụ."},
+ {id:12,topic:"WebQuest",tone:"yellow",emoji:"🏁",term:"Sản phẩm cuối",desc:"Kết quả người học tạo ra sau quá trình tìm hiểu, hợp tác và thực hiện nhiệm vụ WebQuest."}
+];
+let deck=[],first=null,lock=false,moves=0,matched=0,seconds=0,timer=null,started=false,filter="all",hinted=false;
+const board=document.getElementById("board");
+const shuffle=a=>{let x=[...a];for(let i=x.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x};
+function makeDeck(){deck=shuffle(pairs.flatMap(p=>[{...p,side:"term"},{...p,side:"desc"}]));}
+function render(){
+ board.innerHTML="";
+ const visible=deck.filter(c=>filter==="all"||c.topic===filter);
+ visible.forEach((c)=>{
+  const el=document.createElement("button");el.className="card";el.type="button";el.dataset.id=c.id;el.dataset.side=c.side;el.dataset.tone=c.tone;
+  const isOpen=c.open||c.done;
+  if(isOpen)el.classList.add("flipped");if(c.done)el.classList.add("matched");
+  el.setAttribute("aria-label",isOpen?(c.side==="term"?c.term:c.desc):"Thẻ úp, nhấn để lật");
+  el.innerHTML=`<div class="inner"><div class="face front"><div class="mark">✿</div><small>${c.topic.toUpperCase()}</small></div><div class="face back">${c.side==="term"?`<div class="emoji">${c.emoji}</div><div class="term">${c.term}</div><div class="desc">Khái niệm</div>`:`<div class="emoji">💬</div><div class="desc">${c.desc}</div><div class="term" style="font-size:.75rem;color:#9b83b6">${c.topic}</div>`}</div></div>`;
+  el.addEventListener("click",()=>flip(c));board.appendChild(el);
+ });
+}
+function update(){document.getElementById("moves").textContent=moves;document.getElementById("pairs").textContent=matched+"/12";document.getElementById("time").textContent=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0")}
+function startTimer(){if(started)return;started=true;timer=setInterval(()=>{seconds++;update()},1000)}
+function flip(c){
+ if(lock||c.open||c.done)return;
+ startTimer();c.open=true;render();
+ if(!first){first=c;return}
+ moves++;const second=c;update();
+ if(first.id===second.id&&first.side!==second.side){
+   first.done=second.done=true;matched++;first=null;render();update();
+   if(matched===12){clearInterval(timer);document.getElementById("result").textContent=`Bạn đã tìm đủ 12 cặp sau ${moves} lượt lật trong ${document.getElementById("time").textContent}. Hãy thử chơi lại để cải thiện kết quả nhé!`;document.getElementById("overlay").classList.add("show")}
+ }else{
+   lock=true;const a=first;first=null;setTimeout(()=>{a.open=false;second.open=false;lock=false;render()},950);
+ }
+}
+function restart(){clearInterval(timer);timer=null;started=false;seconds=0;moves=0;matched=0;first=null;lock=false;hinted=false;makeDeck();update();render();document.getElementById("overlay").classList.remove("show")}
+document.getElementById("restart").onclick=restart;document.getElementById("playAgain").onclick=restart;
+document.querySelectorAll(".filter").forEach(b=>b.onclick=()=>{filter=b.dataset.filter;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render()});
+document.getElementById("hint").onclick=()=>{
+ if(lock)return;
+ const remaining=deck.filter(c=>!c.done);if(!remaining.length)return;
+ const c=remaining[Math.floor(Math.random()*remaining.length)];c.open=true;render();
+ setTimeout(()=>{if(!c.done){c.open=false;render()}},1000);
+};
+restart();
+</script>
+</body>
+</html>
